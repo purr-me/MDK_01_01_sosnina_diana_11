@@ -59,7 +59,13 @@ namespace Overload_Sosnina.Classes
             if (students.Count == 0) return "Список студентов пуст";
             if (string.IsNullOrEmpty(separator)) separator = ", ";
 
-            return string.Join(separator, students.Select(s => s.Trim()));
+            string result = "";
+            for (int i = 0; i < students.Count; i++)
+            {
+                result += students[i].Trim();
+                if (i < students.Count - 1) result += separator;
+            }
+            return result;
         }
 
         public string PrintNames(char separator)
