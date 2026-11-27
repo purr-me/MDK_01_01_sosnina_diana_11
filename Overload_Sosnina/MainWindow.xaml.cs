@@ -93,7 +93,17 @@ namespace Overload_Sosnina
 
         private void CbSeparators_Selection(object sender, SelectionChangedEventArgs e)
         {
+            if (cbSeparators.SelectedItem is ComboBoxItem item)
+            {
+                string content = item.Content.ToString();
 
+                if (content == " (пробел)")
+                    content = " ";
+                else if (content == " (перенос)")
+                    content = Environment.NewLine;
+
+                txtSeparator.Text = content;
+            }
         }
     }
 }
