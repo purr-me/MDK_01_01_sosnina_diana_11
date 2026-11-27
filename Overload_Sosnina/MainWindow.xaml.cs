@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Overload_Sosnina.Classes;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +21,79 @@ namespace Overload_Sosnina
     /// </summary>
     public partial class MainWindow : Window
     {
+
+        private StudentsRepo repo = new StudentsRepo();
+
+
         public MainWindow()
         {
             InitializeComponent();
+
+            UpdateListBox();
+        }
+
+        private void UpdateListBox()
+        {
+            lbStudents.Items.Clear();
+            foreach (var name in repo.GetNames())
+            {
+                lbStudents.Items.Add(name);
+            }
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            string name = txtAddName.Text.Trim();
+
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("Введите ФИО");
+                return;
+            }
+
+            if (repo.GetNames().Contains(name))
+            {
+                MessageBox.Show("Такой студент уже есть в списке");
+                return;
+            }
+
+            repo.AddName(name);
+
+            UpdateListBox();
+
+            txtAddName.Clear();
+        }
+
+        private void Clear_Click(object sender, RoutedEventArgs e)
+        {
+            repo.Clear();
+            UpdateListBox();
+            txtResult.Text = "";
+        }
+
+        private void Remove_Click(object sender, RoutedEventArgs e)
+        {
+            if (lbStudents.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите студента для удаления");
+                return;
+            }
+
+            string selectedName = lbStudents.SelectedItem.ToString();
+
+            repo.RemoveName(selectedName);
+
+            UpdateListBox();
+        }
+
+        private void Print_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void CbSeparators_Selection(object sender, SelectionChangedEventArgs e)
+        {
+
         }
     }
 }

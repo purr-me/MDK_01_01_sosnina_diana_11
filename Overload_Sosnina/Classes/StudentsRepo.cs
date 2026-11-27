@@ -48,12 +48,12 @@ namespace Overload_Sosnina.Classes
         }
 
 
-
+        //разделитель «,» по умолчанию
         public string PrintNames()
         {
             return PrintNames(", ");
         }
-
+        //строковый разделитель
         public string PrintNames(string separator)
         {
             if (students.Count == 0) return "Список студентов пуст";
@@ -67,12 +67,12 @@ namespace Overload_Sosnina.Classes
             }
             return result;
         }
-
+        //разделитель в виде символа
         public string PrintNames(char separator)
         {
             return PrintNames(separator.ToString());
         }
-
+        //разделитель и сортировка
         public string PrintNames(string separator, bool sort)
         {
             if (students.Count == 0) return "Список студентов пуст";
@@ -91,7 +91,7 @@ namespace Overload_Sosnina.Classes
             }
             return result;
         }
-
+        //разделитель, сортировка и обратный порядок
         public string PrintNames(string separator, bool sort, bool reverse)
         {
             if (students.Count == 0) return "Список студентов пуст";
@@ -111,7 +111,7 @@ namespace Overload_Sosnina.Classes
             }
             return result;
         }
-
+        //разделитель и ограничение количества
         public string PrintNames(string separator, int maxCount)
         {
             if (students.Count == 0) return "Список студентов пуст";
