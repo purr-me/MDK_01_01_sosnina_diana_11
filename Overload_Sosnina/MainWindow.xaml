@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Overload_Sosnina"
         mc:Ignorable="d"
-        Title="MainWindow" Height="520" Width="800" MinHeight="520" MinWidth="800">
+        Title="MainWindow" Height="670" Width="800" MinHeight="670" MinWidth="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="400"/>
@@ -21,7 +21,7 @@
             </StackPanel>
 
             <TextBlock Text="Список студентов:" Margin="0,0,0,5"/>
-            <ListBox Name="lbStudents" Height="120" Margin="0,0,0,10"/>
+            <ListBox Name="lbStudents" Height="100" Margin="0,0,0,10"/>
 
             <Button Content="Удалить выбранного" Click="Remove_Click" Height="25" Margin="0,0,0,10"/>
 
@@ -46,12 +46,21 @@
 
             <Button Content="Вывести список" Click="Print_Click" Height="35" FontSize="16" Margin="0,0,0,10"/>
 
-            <Button Content="Очистить список" Click="Clear_Click" Height="30"/>
+            <Button Content="Очистить список" Click="Clear_Click" Height="30" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Процессы с файлом: " Margin="0,0,0,5" FontSize="14"/>
+            <Button Content="Сохранить в файл" Click="Save_Click" Height="25" Margin="0,0,0,5"/>
+            <Button Content="Загрузка из файла" Click="Load_Click" Height="25" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Поиск ФИО: : " Margin="0,0,0,5" FontSize="14"/>
+            <TextBox TextChanged="TxtSearch" x:Name="txtSearch" Height="25" Margin="0,0,0,5"/>
         </StackPanel>
 
         <StackPanel Grid.Column="1" Margin="10">
             <TextBlock Text="Результат:" Margin="0,0,0,5"/>
-            <TextBlock Name="txtResult" TextWrapping="Wrap" FontSize="14" Background="LightGray" Padding="10" Height="300"/>
+            <TextBlock Name="txtResult" TextWrapping="Wrap" FontSize="14" Background="LightGray" Padding="10" Height="400"/>
         </StackPanel>
+
+        
     </Grid>
 </Window>

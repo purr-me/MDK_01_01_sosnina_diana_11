@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
 
 namespace Overload_Sosnina
 {
@@ -142,6 +143,44 @@ namespace Overload_Sosnina
 
                 txtSeparator.Text = content;
             }
+        }
+
+        
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            string path = @"D:\3 курс\МДК 01.01 Ощепков\st.txt";
+            repo.PrintNames(", ", path);
+            MessageBox.Show("Сохранено");
+        }
+
+        private void Load_Click(object sender, RoutedEventArgs e)
+        {
+            string path = @"D:\3 курс\МДК 01.01 Ощепков\st.txt";
+            repo.FromFile(path);
+            UpdateListBox();
+            MessageBox.Show("Открыто");
+        }
+
+        private void TxtSearch(object sender, TextChangedEventArgs e)
+        {
+            string text = txtSearch.Text.Trim().ToLower();
+
+            if (string.IsNullOrEmpty(text))
+            {
+                txtResult.Text = "";
+                return;
+            }
+
+            var allSt = repo.GetNames();
+            string result = "Результаты поиска: \n";
+
+            foreach (string st in allSt)
+            {
+                if (st.ToLower().Contains(text))
+                    result += st;
+            }
+            txtResult.Text = result;
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace Overload_Sosnina.Classes
 {
@@ -130,6 +131,42 @@ namespace Overload_Sosnina.Classes
             }
             return result;
         }
+       
+
+
+
+        public string PrintNames(string separator, string path)
+        {
+            if (students.Count == 0) return "Список студентов пуст";
+            if (string.IsNullOrEmpty(separator)) separator = ", ";
+
+            string result = "";
+            for (int i = 0; i < students.Count; i++)
+            {
+                result += students[i].Trim();
+                if (i < students.Count - 1) result += separator;
+            }
+            System.IO.File.WriteAllText(path, result);
+            return result;
+        }
+
+        public void FromFile(string path)
+        {
+            if (System.IO.File.Exists(path))
+            {
+                string text = System.IO.File.ReadAllText(path);
+
+                students.Clear();
+
+                string[] fio = text.Split(',');
+
+                foreach (string n in fio)
+                {
+                    AddName(n);
+                }
+            }
+        }
+
 
     }
 }
