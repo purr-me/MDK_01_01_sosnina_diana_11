@@ -88,7 +88,45 @@ namespace Overload_Sosnina
 
         private void Print_Click(object sender, RoutedEventArgs e)
         {
+            string sep = txtSeparator.Text;
 
+            string rez;
+            string met;
+
+            if (txtMax.Text != "0" && txtMax.Text != "")
+            {
+                int max;
+                try
+                {
+                    max = Convert.ToInt32(txtMax.Text);
+                }
+                catch
+                {
+                    MessageBox.Show("Введите число");
+                    return;
+                }
+                rez = repo.PrintNames(sep, max);
+                met = "PrintNames(string separator, int maxCount)";
+            }
+
+            else if (chkSort.IsChecked == true && chkReverse.IsChecked == true)
+            {
+                rez = repo.PrintNames(sep, true, true);
+                met = "PrintNames(string separator, bool sort, bool reverse)";
+            }
+
+            else if (chkSort.IsChecked == true)
+            {
+                rez = repo.PrintNames(sep, true);
+                met = "PrintNames(string separator, bool sort)";
+            }
+
+            else
+            {
+                rez = repo.PrintNames(sep);
+                met = "PrintNames(string separator)";
+            }
+            txtResult.Text = rez + "\n\n\n Вызван метод: " + met;
         }
 
         private void CbSeparators_Selection(object sender, SelectionChangedEventArgs e)
